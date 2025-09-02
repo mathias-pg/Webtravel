@@ -22,3 +22,20 @@ class Voyage(models.Model) :
 
     def __str__(self) -> str :
         return self.Titre + ' ('+ self.Prix + '€)'
+
+class Etape(models.Model) :
+    class Meta :
+        unique_together = ('voyage', 'ville')
+    
+    IDEtape = models.AutoField(primary_key = True)
+
+    voyage = models.ForeignKey(Voyage, on_delete = models.CASCADE)
+    ville = models.ForeignKey(Ville, on_delete = models.CASCADE)
+
+    Nb_Jours = models.CharField(max_length = 50)
+
+    def __str__(self) -> str :
+        vil = self.ville 
+        voy = self.voyage
+        return vil.NomVille + ' est une étape de ' + voy.Titre + ' (' + self.Nb_Jours + ' jours)'
+
