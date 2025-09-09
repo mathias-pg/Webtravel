@@ -1,0 +1,14 @@
+{% extends  'applitravel/base.html' %}
+
+{% block title %}
+Les villes
+{% endblock %}
+
+{% block main %}
+    <h2>Voici les {{villes|length}} villes que nous vous proposons</h2>
+    <ul>
+        {% for vil in villes %}
+        <li>{{vil.IDVille}} {{vil.NomVille}} {{vil.NomPays}}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

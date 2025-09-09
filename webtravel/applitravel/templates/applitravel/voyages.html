@@ -1,0 +1,14 @@
+{% extends  'applitravel/base.html' %}
+
+{% block title %}
+Les voyages
+{% endblock %}
+
+{% block main %}
+    <h2>Voici les {{voyages|length}} voyages que nous vous proposons</h2>
+    <ul>
+        {% for voy in voyages %}
+        <li>{{voy.IDVoyage}} {{voy.Titre}} {{voy.Prix}}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
