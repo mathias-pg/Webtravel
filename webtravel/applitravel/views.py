@@ -12,7 +12,10 @@ def voyages(request):
     return render(
         request,
         'applitravel/voyages.html',
-        {'voyages': lesVoyages}
+        {
+            'voyages': lesVoyages,
+            'current_page':'voyages'
+        }
     )
 
 def villes(request):
@@ -21,5 +24,8 @@ def villes(request):
     return render(
         request,
         'applitravel/villes.html',
-        {'villes': lesVilles}
+        {
+            'villes': lesVilles,
+            'current_page':'villes'
+        }
     )
