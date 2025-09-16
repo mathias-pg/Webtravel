@@ -10,7 +10,7 @@ Les voyages
     </div>
     <ul class="list-group">
         {% for voy in voyages %}
-        <li class="list-group-item list-group-item-action voyage-hover">{{voy.IDVoyage}} - {{voy.Titre}} - {{voy.Prix}}€</li>
+        <li class="list-group-item list-group-item-action voyage-hover">{{voy.IDVoyage}} - {{voy.Titre}} - {{voy.Prix}} € | <a href="{{voy.IDVoyage}}">Détails</a></li>
         {% endfor %}
     </ul>
 {% endblock %}

@@ -4,6 +4,7 @@ from django.shortcuts import render
 
 from applitravel.models import Voyage
 from applitravel.models import Ville
+from applitravel.models import Etape
 
 
 def voyages(request):
@@ -28,4 +29,17 @@ def villes(request):
             'villes': lesVilles,
             'current_page':'villes'
         }
+    )
+
+
+
+def voyage(request, voyage_id):
+    leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
+    lesEtapes = Etape.objects.filter(voyage = voyage_id)
+
+    return render(
+        request,
+        'applitravel/voyage.html',
+        {'voyage': leVoyage, 
+         'etapes': lesEtapes},
     )

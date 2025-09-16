@@ -1,0 +1,20 @@
+{% extends 'applitravel/base.html' %}
+
+{% block title %}
+Le détail d'un voyage
+{% endblock %}
+
+ 
+{% block main %}
+    <div class="p-5 text-center bg-body-tertiary">
+        <h2>Voici le voyage que nous vous proposons</h2>
+    </div>
+    <p class="p-3 fw-bold fs-5">{{voyage.Titre}} pour {{voyage.Prix}} € </p>
+    
+    <ul class="list-group">
+        {% for etape in etapes %}
+        <li class="list-group-item list-group-item-action voyage-hover">{{etape}}</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
