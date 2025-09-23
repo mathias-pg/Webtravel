@@ -1,7 +1,7 @@
 {% extends 'applitravel/base.html' %}
 
 {% block title %}
-Création d'un enregistrement
+Création d'une ville
 {% endblock %}
 
  
@@ -11,7 +11,7 @@ Création d'un enregistrement
         <div class="row justify-content-center">
             <div class="col-md-8">
                 <div class="border rounded p-4 bg-white shadow-sm">
-                    <form action="/voyages/create" method="post">
+                    <form action="/voyages/create" method="POST">
                         {% csrf_token %}
                         {{ form.as_p }}
                         <div class="text-center mt-3">

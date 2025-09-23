@@ -76,7 +76,9 @@ def CreerVille(request):
     return render(
         request,
         'applitravel/traitementFormulaireCreationVille.html',
-        {'nom' : nomV}
+        {
+            'nom' : nomV
+        }     
     )
 
 
@@ -146,5 +148,102 @@ def ajouterEtape(request, voyage_id):
             'voyage': leVoyage, 
             'etapes': lesEtapes,
             'villes' : lesVilles
+        }
+    )
+
+
+def supprimerVoyage(request, voyage_id):
+    leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
+    leVoyage.delete()
+
+    lesVoyages = Voyage.objects.all()
+
+    return render(
+        request,
+        'applitravel/voyages.html',
+        {
+            'voyages': lesVoyages,
+            'current_page':'voyages'
+        }
+    )
+
+
+def afficherFormulaireModificationVoyage(request, voyage_id):
+    leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
+
+    return render(
+        request,
+        'applitravel/formulaireModificationVoyage.html',
+        {
+            'voyage': leVoyage,
+        }
+    )
+
+
+def modifierVoyage(request, voyage_id):
+    leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
+
+    form = VoyageForm(request.POST, instance = leVoyage)
+
+    
+    if form.is_valid():
+        titre = form.cleaned_data['Titre']
+        prix = form.cleaned_data['Prix']
+        form.save()
+    
+    return render(
+        request,
+        'applitravel/traitementFormulaireModificationVoyage.html',
+        {
+            'titre' : titre,
+            'prix' : prix
+        }
+    )
+
+
+
+def supprimerVille(request, ville_id):
+    laVille = Ville.objects.get(IDVille = ville_id)
+    laVille.delete()
+
+    lesVilles = Ville.objects.all()
+
+    return render(
+        request,
+        'applitravel/villes.html',
+        {
+            'villes': lesVilles,
+            'current_page':'villes'
+        }
+    )
+
+
+def afficherFormulaireModificationVille(request, ville_id):
+    laVille = Ville.objects.get(IDVille = ville_id)
+
+    return render(
+        request,
+        'applitravel/formulaireModificationVille.html',
+        {
+            'ville': laVille,
+        }
+    )
+
+
+def modifierVille(request, ville_id):
+    laVille = Ville.objects.get(IDVille = ville_id)
+
+    form = VilleForm(request.POST, instance = laVille)
+
+    
+    if form.is_valid():
+        nomV = form.cleaned_data['NomVille']
+        form.save()
+    
+    return render(
+        request,
+        'applitravel/traitementFormulaireModificationVille.html',
+        {
+            'nom' : nomV
         }
     )

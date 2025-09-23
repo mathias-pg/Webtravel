@@ -1,0 +1,34 @@
+{% extends 'applitravel/base.html' %}
+
+{% block title %}
+Modification d'un voyage
+{% endblock %}
+
+ 
+{% block main %}
+    <h2 class="p-5 text-center bg-body-tertiary">Modification d'un voyage</h2>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="border rounded p-4 bg-white shadow-sm">
+                    <form action="/voyages/{{voyage.IDVoyage}}/updated" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_Voyage" class="form-label">Nom du voyage</label>
+                            <input type="text" name="Titre" class="form-control" maxlength="50" required id="id_nomVoyage" value="{{voyage.Titre}}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_prix" class="form-label">Prix du voyage</label>
+                            <input type="text" name="Prix" min="0" step ="0.1" class="form-control" maxlength="50" required id="id_prix" value="{{voyage.Prix}}">
+                        </div>
+                        <div class="text-center mt-3">
+                            <button data-mdb-ripple-init type="submit" class="btn btn-primary px-4 py-2">Modifier le voyage</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+{% endblock %}

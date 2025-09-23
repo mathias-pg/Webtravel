@@ -8,7 +8,10 @@ Les villes
     <h2 class="p-5 text-center bg-body-tertiary">Voici les {{villes|length}} villes que nous vous proposons</h2>
     <ul class="list-group">
         {% for vil in villes %}
-        <li class="list-group-item list-group-item-action voyage-hover">{{vil.IDVille}} - {{vil.NomVille}} - {{vil.NomPays}}</li>
+        <li class="list-group-item list-group-item-action voyage-hover">{{vil.IDVille}} - {{vil.NomVille}} - {{vil.NomPays}}
+            <a href="{{vil.IDVille}}/update">Modifier</a>
+            <a href="{{vil.IDVille}}/delete">Supprimer</a>
+        </li>
         {% endfor %}
     </ul>
 {% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'applitravel/base.html' %}
+
+{% block title %}
+Modification d'une Ville
+{% endblock %}
+
+ 
+{% block main %}
+    <h2 class="p-5 text-center bg-body-tertiary">Modification d'une ville</h2>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="border rounded p-4 bg-white shadow-sm">
+                    <form action="/villes/{{ville.IDVille}}/updated" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="nomVille" class="form-label">Nom de la ville</label>
+                            <input type="text" name="NomVille" class="form-control" maxlength="50" required id="nomVille" value="{{ville.NomVille}}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="nomPays" class="form-label">Nom du pays</label>
+                            <input type="text" name="NomPays" class="form-control" maxlength="50" required id="nomPays" value="{{ville.NomPays}}">
+                        </div>
+                        <div class="text-center mt-3">
+                            <button data-mdb-ripple-init type="submit" class="btn btn-primary px-4 py-2">Modifier la ville</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+{% endblock %}
