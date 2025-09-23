@@ -267,3 +267,37 @@ def supprimerEtapeDansVoyage (request, voyage_id, etape_id):
         }
     )
 
+
+
+def afficherFormulaireModificationEtape(request, etape_id, voyage_id):
+    etape = Etape.objects.get(IDEtape = etape_id)
+    leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
+
+    return render(
+        request,
+        'applitravel/formulaireModificationEtape.html',
+        {
+            'etape': etape,
+            'voyage': leVoyage
+        }
+    )
+
+
+def modifierEtape(request, etape_id, voyage_id):
+    etape = Etape.objects.get(IDEtape = etape_id)
+
+    form = EtapeForm(request.POST, instance = etape)
+
+    
+    if form.is_valid():
+        nbjours = form.cleaned_data['Nb_Jours']
+        form.save()
+        
+    
+    return render(
+        request,
+        'applitravel/traitementFormulaireModificationEtape.html',
+        {
+            'nb_jours': nbjours
+        }
+    )

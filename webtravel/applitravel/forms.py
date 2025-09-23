@@ -58,7 +58,7 @@ class EtapeForm(forms.ModelForm):
                 'class': 'form-control',
                 'id': 'ville',
             }),
-            'Nb_jours': forms.TextInput(attrs={
+            'Nb_Jours': forms.TextInput(attrs={
                 'class': 'form-control',
                 'id': 'nb_jours',
             }), 

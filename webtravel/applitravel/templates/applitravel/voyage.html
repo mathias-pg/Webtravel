@@ -12,6 +12,9 @@ Le détail d'un voyage
     <ul class="list-group">
         {% for etape in etapes %}
         <li class="list-group-item list-group-item-action voyage-hover">{{etape}} |
+            <a href="/voyages/{{voyage.IDVoyage}}/updateEtape/{{etape.IDEtape}}" class="btn btn-warning btn-sm">
+                <i class="fas fa-edit"></i> Modifier
+            </a>
             <a href="/voyages/{{voyage.IDVoyage}}/deleteEtape/{{etape.IDEtape}}" class="btn btn-danger btn-sm">
                 <i class="fas fa-trash-alt"></i> Supprimer
             </a>
