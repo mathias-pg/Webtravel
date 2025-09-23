@@ -35,4 +35,6 @@ urlpatterns = [
     path('villes/<int:ville_id>/delete', views.supprimerVille),
     path('villes/<int:ville_id>/update', views.afficherFormulaireModificationVille),
     path('villes/<int:ville_id>/updated', views.modifierVille),
+
+    path('voyages/<int:voyage_id>/deleteEtape/<int:etape_id>/', views.supprimerEtapeDansVoyage),
 ]

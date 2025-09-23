@@ -247,3 +247,23 @@ def modifierVille(request, ville_id):
             'nom' : nomV
         }
     )
+
+
+def supprimerEtapeDansVoyage (request, voyage_id, etape_id):
+    etape = Etape.objects.get(IDEtape = etape_id)
+    etape.delete()
+
+    leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
+    lesEtapes = Etape.objects.filter(voyage = voyage_id) 
+    lesVilles = Ville.objects.all()
+
+    return render(
+        request,
+        'applitravel/voyage.html',
+        {
+            'voyage': leVoyage, 
+            'etapes': lesEtapes,
+            'villes' : lesVilles
+        }
+    )
+
