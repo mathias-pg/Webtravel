@@ -13,8 +13,3 @@ footer {
 }
 
 
-.voyage-hover:hover {
-    background-color: var(--bs-primary) !important;
-    color: white !important;
-    border-color: var(--bs-primary) !important;
-}

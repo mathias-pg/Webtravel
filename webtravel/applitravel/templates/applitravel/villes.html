@@ -9,8 +9,12 @@ Les villes
     <ul class="list-group">
         {% for vil in villes %}
         <li class="list-group-item list-group-item-action voyage-hover">{{vil.IDVille}} - {{vil.NomVille}} - {{vil.NomPays}}
-            <a href="{{vil.IDVille}}/update">Modifier</a>
-            <a href="{{vil.IDVille}}/delete">Supprimer</a>
+            <a href="{{vil.IDVille}}/update" class="btn btn-warning btn-sm">
+                <i class="fas fa-edit"></i> Modifier
+            </a>
+            <a href="{{vil.IDVille}}/delete" class="btn btn-danger btn-sm">
+                <i class="fas fa-trash-alt"></i> Supprimer
+            </a>
         </li>
         {% endfor %}
     </ul>
