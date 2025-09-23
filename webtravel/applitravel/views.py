@@ -7,6 +7,7 @@ from applitravel.models import Ville
 from applitravel.models import Etape
 from applitravel.forms import VilleForm
 from applitravel.forms import VoyageForm
+from applitravel.forms import EtapeForm
 
 
 def voyages(request):
@@ -38,12 +39,16 @@ def villes(request):
 def voyage(request, voyage_id):
     leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
     lesEtapes = Etape.objects.filter(voyage = voyage_id)
+    lesVilles = Ville.objects.all()
 
     return render(
         request,
         'applitravel/voyage.html',
-        {'voyage': leVoyage, 
-         'etapes': lesEtapes},
+        {
+            'voyage': leVoyage, 
+            'etapes': lesEtapes,
+            'villes' : lesVilles
+        },
     )
 
 
@@ -105,5 +110,41 @@ def CreerVoyage(request):
         {
             'titre' : titre,
             'prix' : prix
+        }
+    )
+
+
+
+def ajouterEtape(request, voyage_id):
+    form = EtapeForm(request.POST)
+    
+    if form.is_valid():
+        vil = form.cleaned_data['ville']
+        nbjours = form.cleaned_data['Nb_Jours']
+        voy = Voyage.objects.get(IDVoyage = voyage_id)
+        lesEtapes = Etape.objects.filter(voyage = voyage_id)
+        lesEtapesduvoyage = [(ligne.ville) for ligne in lesEtapes]
+        
+        if vil in lesEtapesduvoyage :
+            eta = Etape.objects.filter(voyage = voyage_id, ville = vil)
+            eta.delete()
+        
+        newEtape = Etape()
+        newEtape.ville = vil
+        newEtape.voyage = voy
+        newEtape.Nb_Jours = nbjours
+        newEtape.save()
+        
+    leVoyage = Voyage.objects.get(IDVoyage = voyage_id) 
+    lesEtapes = Etape.objects.filter(voyage = voyage_id) 
+    lesVilles = Ville.objects.all()
+        
+    return render(
+        request,
+        'applitravel/voyage.html',
+        {
+            'voyage': leVoyage, 
+            'etapes': lesEtapes,
+            'villes' : lesVilles
         }
     )

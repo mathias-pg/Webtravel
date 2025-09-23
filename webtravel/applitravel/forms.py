@@ -2,6 +2,7 @@ from django import forms
 from django.forms import ModelForm
 from applitravel.models import Ville
 from applitravel.models import Voyage
+from applitravel.models import Etape
 
 class VilleForm(forms.ModelForm):
     class Meta:
@@ -39,5 +40,26 @@ class VoyageForm(forms.ModelForm):
             'Prix': forms.TextInput(attrs={
                 'class': 'form-control',
                 'id': 'prix',
+            }), 
+        }
+
+
+
+class EtapeForm(forms.ModelForm):
+    class Meta:
+        model = Etape
+        fields = ['ville', 'Nb_Jours']
+        labels = {
+            'ville' : 'Ville de l''étape', 
+            'Nb_Jours' : 'Nombre de jours de l''étape',
+        }
+        widgets = {
+            'ville': forms.TextInput(attrs={
+                'class': 'form-control',
+                'id': 'ville',
+            }),
+            'Nb_jours': forms.TextInput(attrs={
+                'class': 'form-control',
+                'id': 'nb_jours',
             }), 
         }
