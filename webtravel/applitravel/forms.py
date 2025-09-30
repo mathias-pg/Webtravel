@@ -27,7 +27,7 @@ class VilleForm(forms.ModelForm):
 class VoyageForm(forms.ModelForm):
     class Meta:
         model = Voyage
-        fields = ['Titre', 'Prix']
+        fields = ['Titre', 'Prix', 'image']
         labels = {
             'Titre' : 'Titre du voyage', 
             'Prix' : 'Prix du voyage',
@@ -41,6 +41,11 @@ class VoyageForm(forms.ModelForm):
                 'class': 'form-control',
                 'id': 'prix',
             }), 
+            'image': forms.FileInput(attrs={
+                'class': 'form-control',
+                'id': 'id-image',
+                'accept': 'image/*',
+            }),
         }
 
 

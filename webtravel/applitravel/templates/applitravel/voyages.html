@@ -5,20 +5,37 @@ Les voyages
 {% endblock %}
 
 {% block main %}
-    <h2 class="p-5 text-center bg-body-tertiary">Voici les {{voyages|length}} voyages que nous vous proposons</h2>
-    <ul class="list-group">
-        {% for voy in voyages %}
-        <li class="list-group-item list-group-item-action voyage-hover">{{voy.IDVoyage}} - {{voy.Titre}} - {{voy.Prix}} € |   
-            <a href="{{voy.IDVoyage}}" class="btn btn-info btn-sm">
-                <i class="fas fa-info-circle"></i> Détails
-            </a>
-            <a href="{{voy.IDVoyage}}/update" class="btn btn-warning btn-sm">
-                <i class="fas fa-edit"></i> Modifier
-            </a>
-            <a href="{{voy.IDVoyage}}/delete" class="btn btn-danger btn-sm">
-                <i class="fas fa-trash-alt"></i> Supprimer
-            </a>
-        </li>
-        {% endfor %}
-    </ul>
+    <div class="container my-5">
+        <h2 class="p-4 text-center bg-body-tertiary rounded-3 mb-4">Voici les {{voyages|length}} voyages que nous vous proposons</h2>
+        
+        <div class="row g-4">
+            {% for voy in voyages %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm hover-lift">
+                    <a href="/voyages/{{voy.IDVoyage}}" class="text-decoration-none">
+                        <img src="{{voy.image.url}}" class="card-img-top" alt="{{voy.Titre}}" style="height: 250px; object-fit: cover;">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{voy.Titre}}</h5>
+                        <p class="card-text"> ID : {{voy.IDVoyage}}</p>
+                        <p class="card-text">Prix : {{voy.Prix}} €</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a href="{{voy.IDVoyage}}" class="btn btn-outline-info btn-sm flex-fill">
+                                <i class="fas fa-info-circle"></i> Détails
+                            </a>
+                            <a href="{{voy.IDVoyage}}/update" class="btn btn-outline-warning btn-sm flex-fill">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            <a href="{{voy.IDVoyage}}/delete" class="btn btn-outline-danger btn-sm flex-fill" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce voyage ?')">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
 {% endblock %}

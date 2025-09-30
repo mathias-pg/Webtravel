@@ -5,17 +5,30 @@ Les villes
 {% endblock %}
 
 {% block main %}
-    <h2 class="p-5 text-center bg-body-tertiary">Voici les {{villes|length}} villes que nous vous proposons</h2>
-    <ul class="list-group">
-        {% for vil in villes %}
-        <li class="list-group-item list-group-item-action voyage-hover">{{vil.IDVille}} - {{vil.NomVille}} - {{vil.NomPays}}
-            <a href="{{vil.IDVille}}/update" class="btn btn-warning btn-sm">
-                <i class="fas fa-edit"></i> Modifier
-            </a>
-            <a href="{{vil.IDVille}}/delete" class="btn btn-danger btn-sm">
-                <i class="fas fa-trash-alt"></i> Supprimer
-            </a>
-        </li>
-        {% endfor %}
-    </ul>
+    <div class="container my-5">
+        <h2 class="p-4 text-center bg-body-tertiary rounded-3 mb-4">Voici les {{villes|length}} villes que nous vous proposons</h2>
+        
+        <div class="row g-3">
+            {% for vil in villes %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm hover-lift h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{vil.NomVille}}</h5>
+                        <p class="text-muted">{{vil.NomPays}}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a href="{{vil.IDVille}}/update" class="btn btn-outline-warning btn-sm flex-fill">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            <a href="{{vil.IDVille}}/delete" class="btn btn-outline-danger btn-sm flex-fill" onclick="return confirm('Êtes-vous sûr de vouloir de vouloir supprimer cette ville ?')">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
 {% endblock %}

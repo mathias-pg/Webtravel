@@ -75,10 +75,7 @@ def CreerVille(request):
     
     return render(
         request,
-        'applitravel/traitementFormulaireCreationVille.html',
-        {
-            'nom' : nomV
-        }     
+        'applitravel/traitementFormulaireCreationVille.html', 
     )
 
 
@@ -99,7 +96,7 @@ def formulaireCreationVoyage(request):
 
 
 def CreerVoyage(request):
-    form = VoyageForm(request.POST)
+    form = VoyageForm(request.POST, request.FILES)
 
     if form.is_valid():
         titre = form.cleaned_data['Titre']
@@ -109,10 +106,6 @@ def CreerVoyage(request):
     return render(
         request,
         'applitravel/traitementFormulaireCreationVoyage.html',
-        {
-            'titre' : titre,
-            'prix' : prix
-        }
     )
 
 
@@ -183,9 +176,8 @@ def afficherFormulaireModificationVoyage(request, voyage_id):
 def modifierVoyage(request, voyage_id):
     leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
 
-    form = VoyageForm(request.POST, instance = leVoyage)
+    form = VoyageForm(request.POST, request.FILES, instance = leVoyage)
 
-    
     if form.is_valid():
         titre = form.cleaned_data['Titre']
         prix = form.cleaned_data['Prix']
@@ -288,7 +280,6 @@ def modifierEtape(request, etape_id, voyage_id):
 
     form = EtapeForm(request.POST, instance = etape)
 
-    
     if form.is_valid():
         nbjours = form.cleaned_data['Nb_Jours']
         form.save()

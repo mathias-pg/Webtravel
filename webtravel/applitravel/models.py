@@ -20,8 +20,11 @@ class Voyage(models.Model) :
 
     Prix = models.DecimalField(max_digits=8, decimal_places=2)
 
+    image = models.ImageField(default = 'imagesVoyages/default.png', upload_to = 'imagesVoyages')
+
     def __str__(self) -> str :
         return self.Titre + ' ('+ self.Prix + '€)'
+
 
 class Etape(models.Model) :
     class Meta :
