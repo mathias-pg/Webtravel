@@ -7,20 +7,32 @@ Le détail d'un voyage
  
 {% block main %}
     <h2 class="p-5 text-center bg-body-tertiary">Voici le voyage que nous vous proposons</h2>
-    <p class="p-3 fw-bold fs-5">{{voyage.Titre}} pour {{voyage.Prix}} € </p>
     
-    <ul class="list-group">
-        {% for etape in etapes %}
-        <li class="list-group-item list-group-item-action voyage-hover">{{etape}} |
-            <a href="/voyages/{{voyage.IDVoyage}}/updateEtape/{{etape.IDEtape}}" class="btn btn-warning btn-sm">
-                <i class="fas fa-edit"></i> Modifier
-            </a>
-            <a href="/voyages/{{voyage.IDVoyage}}/deleteEtape/{{etape.IDEtape}}" class="btn btn-danger btn-sm">
-                <i class="fas fa-trash-alt"></i> Supprimer
-            </a>
-        </li>
-        {% endfor %}
-    </ul>
+    <div class="container my-5">
+        <p class="p-3 fw-bold fs-5">{{voyage.Titre}} pour {{voyage.Prix}} € </p>
+        <div class="row g-3">
+            {% for etape in etapes %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm hover-lift h-100">
+                    <div class="card-body">
+                        <h5>{{etape.ville.NomVille}}</h5>
+                        <p class="text-muted">{{etape.Nb_Jours}} jour(s)</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a href="/voyages/{{voyage.IDVoyage}}/updateEtape/{{etape.IDEtape}}" class="btn btn-outline-warning btn-sm flex-fill">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            <a href="/voyages/{{voyage.IDVoyage}}/deleteEtape/{{etape.IDEtape}}" class="btn btn-outline-danger btn-sm flex-fill" onclick="return confirm('Supprimer cette étape ?')">
+                                <i class="fas fa-trash-alt"></i> Supprimer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
 
     <h2 class="p-5 text-center bg-body-tertiary">Ajouter une étape</h2>
     <div class="container">
