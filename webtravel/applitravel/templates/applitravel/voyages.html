@@ -22,15 +22,22 @@ Les voyages
                     </div>
                     <div class="card-footer bg-transparent border-0 pb-3">
                         <div class="d-flex gap-2 justify-content-center">
-                            <a href="{{voy.IDVoyage}}" class="btn btn-outline-info btn-sm flex-fill">
+                            <a href="/voyages/{{voy.IDVoyage}}" class="btn btn-outline-info btn-sm flex-fill">
                                 <i class="fas fa-info-circle"></i> Détails
                             </a>
-                            <a href="{{voy.IDVoyage}}/update" class="btn btn-outline-warning btn-sm flex-fill">
-                                <i class="fas fa-edit"></i> Modifier
-                            </a>
-                            <a href="{{voy.IDVoyage}}/delete" class="btn btn-outline-danger btn-sm flex-fill" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce voyage ?')">
-                                <i class="fas fa-trash-alt"></i> Supprimer
-                            </a>
+                            {% if user.is_authenticated %} 
+                                <a href="/paniers/{{voy.IDVoyage}}" class="btn btn-outline-success btn-sm flex-fill">
+                                    <i class="fas fa-shopping-cart"></i> Panier
+                                </a>
+                            {% endif %}
+                            {% if user.is_staff %}
+                                <a href="{{voy.IDVoyage}}/update" class="btn btn-outline-warning btn-sm flex-fill">
+                                    <i class="fas fa-edit"></i> Modifier
+                                </a>
+                                <a href="{{voy.IDVoyage}}/delete" class="btn btn-outline-danger btn-sm flex-fill" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce voyage ?')">
+                                    <i class="fas fa-trash-alt"></i> Supprimer
+                                </a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

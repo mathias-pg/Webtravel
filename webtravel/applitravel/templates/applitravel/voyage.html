@@ -18,16 +18,18 @@ Le détail d'un voyage
                         <h5>{{etape.ville.NomVille}}</h5>
                         <p class="text-muted">{{etape.Nb_Jours}} jour(s)</p>
                     </div>
-                    <div class="card-footer bg-transparent border-0 pb-3">
-                        <div class="d-flex gap-2 justify-content-center">
-                            <a href="/voyages/{{voyage.IDVoyage}}/updateEtape/{{etape.IDEtape}}" class="btn btn-outline-warning btn-sm flex-fill">
-                                <i class="fas fa-edit"></i> Modifier
-                            </a>
-                            <a href="/voyages/{{voyage.IDVoyage}}/deleteEtape/{{etape.IDEtape}}" class="btn btn-outline-danger btn-sm flex-fill" onclick="return confirm('Supprimer cette étape ?')">
-                                <i class="fas fa-trash-alt"></i> Supprimer
-                            </a>
+                    {% if user.is_staff %} 
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="/voyages/{{voyage.IDVoyage}}/updateEtape/{{etape.IDEtape}}" class="btn btn-outline-warning btn-sm flex-fill">
+                                    <i class="fas fa-edit"></i> Modifier
+                                </a>
+                                <a href="/voyages/{{voyage.IDVoyage}}/deleteEtape/{{etape.IDEtape}}" class="btn btn-outline-danger btn-sm flex-fill" onclick="return confirm('Supprimer cette étape ?')">
+                                    <i class="fas fa-trash-alt"></i> Supprimer
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    {% endif %}
                 </div>
             </div>
             {% endfor %}

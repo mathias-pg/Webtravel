@@ -12,7 +12,13 @@
     </head>
     <body>
         <header>
-            {% include 'applitravel/menu.html' %}
+            {% if user.is_staff %}
+            {% include 'applicompte/menuStaff.html' %}
+            {% elif user.is_authenticated %}
+            {% include 'applicompte/menuClient.html' %}
+            {% else %}
+            {% include 'applicompte/menuNonConnecte.html' %}
+            {% endif %}
         </header>
         <main>
             {% block main %}{% endblock %}
