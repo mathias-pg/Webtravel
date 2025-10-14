@@ -126,4 +126,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Répetoire des images
 MEDIA_URL = "images/"
-MEDIA_ROOT = BASE_DIR / 'applitravel' / 'images'
+MEDIA_ROOT = BASE_DIR / 'images'

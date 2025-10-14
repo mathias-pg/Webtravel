@@ -17,6 +17,13 @@
                 </li>
             </ul>
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><span class="nav-link">Bienvenue, {{user}}</span></li>
+                <li class="nav-item"><span class="nav-link"><img src="{{MEDIA_URL}}{{user.image}}" class="rounded-circle" width="40" height="40" alt="Avatar"></span></li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if current_page == 'profil' %}active{% endif %}" 
+                       href="/user/update">Profil</a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link {% if current_page == 'voyages' %}active{% endif %}" 
                        href="/paniers">Paniers</a>

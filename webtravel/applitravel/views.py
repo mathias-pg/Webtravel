@@ -9,9 +9,14 @@ from applitravel.forms import VilleForm
 from applitravel.forms import VoyageForm
 from applitravel.forms import EtapeForm
 from django.contrib.auth.models import User
+from applicompte.models import TravelUser
 
 
 def voyages(request):
+    user = None
+    if request.user.is_authenticated:
+        user = TravelUser.objects.get(id = request.user.id)
+
     lesVoyages = Voyage.objects.all()
 
     return render(
@@ -19,29 +24,31 @@ def voyages(request):
         'applitravel/voyages.html',
         {
             'voyages': lesVoyages,
-            'current_page':'voyages'
+            'current_page':'voyages',
+            'user' : user
         }
     )
 
 def villes(request):
     user = None
 
+
     if request.user.is_staff:
         lesVilles = Ville.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/villes.html',
             {
                 'villes': lesVilles, 
                 'user': user,
-                'current_page':'villes'
+                'current_page':'villes',
             },
         )
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -81,7 +88,7 @@ def formulaireCreationVille(request):
 
     if request.user.is_staff:
         form = VilleForm()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/formulaireCreationVille.html', 
@@ -93,7 +100,7 @@ def formulaireCreationVille(request):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -130,7 +137,7 @@ def CreerVille(request):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -168,7 +175,7 @@ def formulaireCreationVoyage(request):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -207,7 +214,7 @@ def CreerVoyage(request):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -266,7 +273,7 @@ def ajouterEtape(request, voyage_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -306,7 +313,7 @@ def supprimerVoyage(request, voyage_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -343,7 +350,7 @@ def afficherFormulaireModificationVoyage(request, voyage_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -388,7 +395,7 @@ def modifierVoyage(request, voyage_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -430,7 +437,7 @@ def supprimerVille(request, ville_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -467,7 +474,7 @@ def afficherFormulaireModificationVille(request, ville_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -510,7 +517,7 @@ def modifierVille(request, ville_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -553,7 +560,7 @@ def supprimerEtapeDansVoyage (request, voyage_id, etape_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -593,7 +600,7 @@ def afficherFormulaireModificationEtape(request, etape_id, voyage_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
@@ -637,7 +644,7 @@ def modifierEtape(request, etape_id, voyage_id):
     
     elif request.user.is_authenticated:
         lesVoyages = Voyage.objects.all()
-        user = User.objects.get(id=request.user.id)
+        user = TravelUser.objects.get(id = request.user.id)
         return render(
             request,
             'applitravel/voyages.html',
