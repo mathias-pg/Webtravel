@@ -1,36 +1,40 @@
 {% extends 'applitravel/base.html' %}
 {% block title %}Connexion{% endblock %}
 {% block main %}
-<h2 class="p-5 text-center bg-body-tertiary">Création d'une ville</h2>
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="border rounded p-4 bg-white shadow-sm">
-                    <form id="form_login" method="post" action="/connexion/">
-                        {% csrf_token %}
-                        <div class="mb-3">
-                            <label for="id_username">Identifiant</label>
-                            <input type="text" class="form-control" id="id_username"  name="username" placeholder="Votre identifiant">
-                        </div>
-                        <div class="mb-3">
-                            <label for="id_password">Mot de passe</label>
-                            <input type="password" class="form-control" id="id_password" name="password" placeholder="Votre mot de passe">
-                        </div>
-                        <div class="text-center mt-3">
-                            <button data-mdb-ripple-init type="submit" class="btn btn-primary px-4 py-2">Se connecter</button>
-                        </div>
-                    </form>
+<h2 class="p-5 text-center bg-body-tertiary">Connexion</h2>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="border rounded p-4 bg-white shadow-sm">
+                <form id="form_login" class="mb-5" method="post" action="/connexion/">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_username">Identifiant</label>
+                        <input type="text" class="form-control" id="id_username"  name="username" placeholder="Votre identifiant">
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_password">Mot de passe</label>
+                        <input type="password" class="form-control" id="id_password" name="password" placeholder="Votre mot de passe">
+                    </div>
+                    <div class="text-center mt-3">
+                        <button data-mdb-ripple-init type="submit" class="btn btn-primary px-4 py-2">Se connecter</button>
+                    </div>
+                </form>
+
+                <div class="text-center">
+                    <p class="text-muted mb-2">Pas encore inscrit ?</p>
+                    <a href="/register/" class="btn btn-outline-primary mb-3 w-100">
+                        <i class="bi bi-person-plus me-2"></i>Créer un compte
+                    </a>
+                    <p class="mb-0">
+                        <a href="/password_reset/" class="text-decoration-none">
+                            <i class="bi bi-key me-1"></i>Mot de passe oublié ?
+                        </a>
+                    </p>
                 </div>
             </div>
         </div>
     </div>
-<div>
-    <small>
-        Pas encore inscrit ?
-        <a href="register/">S'inscrire</a>
-        <br>
-        Mot de passe oublié ?
-        <a href="password_reset/">Renouveler mon mot de passe</a>
-    </small>
 </div>
+
 {% endblock %}

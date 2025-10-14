@@ -1,0 +1,43 @@
+{% extends 'applitravel/base.html' %}
+{% block title %} Inscription {% endblock %}
+{% block main %}
+<h2 class="p-5 text-center bg-body-tertiary">Formulaire d'inscription</h2>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="border rounded p-4 bg-white shadow-sm">
+                <form enctype="multipart/form-data" id="form_register" action="/inscription/" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Identifiant:</label>
+                        <input type="text" name="username" class="form-control" maxlength="50" required id="id_username" placeholder="Votre identifiant">
+                    </div>
+                    <div class="mb-3">
+                        <label for="first_name" class="form-label">Prénom:</label>
+                        <input type="text" name="first_name" class="form-control" maxlength="50" required id="first_name" placeholder="Votre prénom">
+                    </div>
+                    <div class="mb-3">
+                        <label for="last_name" class="form-label">Nom:</label>
+                        <input type="text" name="last_name" class="form-control" maxlength="50" required id="last_name" placeholder="Votre nom">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail:</label>
+                        <input type="email" name="email" class="form-control" maxlength="80" required id="email" placeholder="Votre email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label">Mot de passe:</label>
+                        <input type="password" name="password" class="form-control" maxlength="80" required id="id_password" placeholder="Votre mot de passe">
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_image" class="form-label">Votre photo:</label>
+                        <input class="form-control" name="image" type="file" accept="image/*" id="id_image">
+                    </div>
+                    <div class="text-center mt-3">
+                        <button data-mdb-ripple-init type="submit" class="btn btn-primary px-4 py-2">S'inscrire</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>  
+{% endblock %}

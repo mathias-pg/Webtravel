@@ -50,6 +50,15 @@ def formulaireProfil(request):
         )
 
 
+
+
+def formulaireInscription(request):
+    return render (
+        request,
+        'applicompte/formulaireInscription.html'
+    )
+
+
 def traitementFormulaireProfil(request):
     user = None
     
@@ -75,6 +84,46 @@ def traitementFormulaireProfil(request):
             'applicompte/login.html'
         )
 
+
+
+def traitementFormulaireInscription(request) :
+    #récupération des champs du formulaire
+    prenom = request.POST['first_name']
+    nom = request.POST['last_name']
+    usr = request.POST['username']
+    email = request.POST['email']
+    password = request.POST['password']
+    img = request.FILES['image']
+    
+    #création d'un TravelUser
+    user = TravelUser()
+    
+    #affectation des champs récupérés aux attributs du TravelUser
+    user.first_name = prenom
+    user.last_name = nom
+    user.username = usr
+    user.email = email
+    user.set_password(password)
+    user.image = img
+    
+    #sauvegarde du nouvel utilisateur dans la base de données
+    user.save()
+    
+    #connexion du nouvel utilisateur
+    login(request, user)
+    
+    #récupération des voyages
+    lesVoyages = Voyage.objects.all()
+    
+    #on renvoir l'appel du template avec les voyages et l'utilisateur
+    return render (
+        request,
+        'applitravel/voyages.html',
+        {
+            'voyages' : lesVoyages, 
+            'user' : user
+        }
+    )
 
 
 def deconnexion(request):

@@ -36,6 +36,7 @@ Le détail d'un voyage
         </div>
     </div>
 
+    {% if user.is_staff %}
     <h2 class="p-5 text-center bg-body-tertiary">Ajouter une étape</h2>
     <div class="container">
         <div class="row justify-content-center">
@@ -64,5 +65,6 @@ Le détail d'un voyage
             </div>
         </div>
     </div>
+    {% endif %}
 
 {% endblock %}
