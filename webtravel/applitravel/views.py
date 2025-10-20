@@ -68,6 +68,7 @@ def villes(request):
 
 
 def voyage(request, voyage_id):
+    user = TravelUser.objects.get(id = request.user.id)
     leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
     lesEtapes = Etape.objects.filter(voyage = voyage_id)
     lesVilles = Ville.objects.all()
@@ -78,7 +79,8 @@ def voyage(request, voyage_id):
         {
             'voyage': leVoyage, 
             'etapes': lesEtapes,
-            'villes' : lesVilles
+            'villes' : lesVilles,
+            'user' : user
         },
     )
 

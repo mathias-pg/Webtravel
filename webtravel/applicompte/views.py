@@ -39,7 +39,8 @@ def formulaireProfil(request):
             request,
             'applicompte/profil.html',
             {
-                'user' : user
+                'user' : user,
+                'current_page' : 'profil'
             }
         )
     

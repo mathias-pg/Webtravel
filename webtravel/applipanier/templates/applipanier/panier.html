@@ -1,0 +1,68 @@
+{% extends 'applitravel/base.html' %}
+{% block title %}Panier{% endblock %}
+
+{% block main %}
+<div class="container my-5">
+    <h2 class="p-5 text-center bg-body-tertiary">Votre panier</h2>
+    
+    {% if lesLignesDuPanier %}
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="border rounded p-4 bg-white shadow-sm">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Voyage</th>
+                            <th class="text-center">Nombre de personne</th>
+                            <th class="text-end">Prix unitaire</th>
+                            <th class="text-end">Prix total</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ligne in lesLignesDuPanier %}
+                        <tr>
+                            <td>{{ ligne.Titre }}</td>
+                            <td class="text-center">{{ ligne.Quantite }}</td>
+                            <td class="text-end">{{ ligne.Prix }} €</td>
+                            <td class="text-end">{{ ligne.Total }} €</td>
+                            <td class="text-center">
+                                <a href="/voyages/{{ ligne.IDVoyage }}/buy/" class="text-primary me-2" title="Ajouter">
+                                    <i class="fas fa-plus-circle"></i>
+                                </a>
+                                <a href="/panier/{{ ligne.IDVoyage }}/decrease/" class="text-warning me-2" title="Diminuer">
+                                    <i class="fas fa-minus-circle"></i>
+                                </a>
+                                <a href="/panier/{{ ligne.IDVoyage }}/delete/" class="text-danger" title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        <tr class="table-secondary fw-bold">
+                            <td colspan="3" class="text-end">Total panier</td>
+                            <td class="text-end">{{ panier.Prix }} €</td>
+                            <td class="text-center">
+                                <a href="/panier/delete" class="text-danger" title="Vider le panier">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="text-center mt-4">
+                    <a href="/panier/pay" class="btn btn-primary btn-lg px-5 py-2">
+                        <i class="fas fa-credit-card me-2"></i>Payer ma commande
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center" role="alert">
+        <i class="fas fa-shopping-cart me-2"></i>Votre panier est vide
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

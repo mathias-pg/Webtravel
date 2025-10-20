@@ -7,6 +7,11 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('panier', views.afficherPanier),
+    path('voyages/<int:IDVoyage>/buy/', views.ajouterVoyageAuPanier),
+    path('panier/<int:IDVoyage>/delete/', views.retirerDuPanier),
+    path('panier/<int:IDVoyage>/decrease/', views.retirerUnVoyageDuPanier),
+    path('panier/delete/', views.viderPanier),
+    path('panier/pay/', views.payerPanier),
 ]
 
 

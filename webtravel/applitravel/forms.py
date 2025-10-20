@@ -37,10 +37,12 @@ class VoyageForm(forms.ModelForm):
                 'class': 'form-control',
                 'id': 'titre',
             }),
-            'Prix': forms.TextInput(attrs={
+            'Prix': forms.NumberInput(attrs={
                 'class': 'form-control',
                 'id': 'prix',
-            }), 
+                'step': '0.01',  
+                'min': '0',      
+            }),
             'image': forms.FileInput(attrs={
                 'class': 'form-control',
                 'id': 'id-image',
