@@ -1,0 +1,35 @@
+{% extends "applitravel/base.html" %}
+
+{% block title %}
+Revenus z 7 derniers jours
+{% endblock %}
+
+{% block main %}
+<div id="content">
+  <h2 style="text-align: center;">Répartition des ventes sur les 7 derniers jours</h2>
+  <!-- la balise canvas qui va recevoir le graphique généré par le script -->
+  <canvas id="chart_CA" width="100" height="40"></canvas>
+
+  <!-- insertion de chart.js-->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- le script qui génère le graphique en utilisant les variables transmises par la vue -->
+  <script>
+    const nom = {{ nomdeVoyages|safe }} || [];
+    const vente = {{ ventes|safe }} || [];
+
+    new Chart("chart_CA", {
+      type: "doughnut",
+      data: {
+        labels: nom,
+        datasets: [{
+          label: "Ventes",
+          data: vente
+        }]
+      },
+      options: {
+      }
+    });
+  </script>
+</div>
+{% endblock %}

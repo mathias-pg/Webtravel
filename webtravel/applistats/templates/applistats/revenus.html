@@ -1,0 +1,38 @@
+{% extends "applitravel/base.html" %}
+
+{% block title %}
+Revenus des 7 derniers jours
+{% endblock %}
+
+{% block main %}
+<div id="content">
+  <h2 style="text-align: center;">Chiffres d'affaires par jours sur les 7 derniers jours</h2>
+  
+  <div style="width: 100%; height: 400px; position: relative;">
+    <canvas id="chart_CA"></canvas>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script>
+    const date = {{ dates|safe }} || [];
+    const montant = {{ montants|safe }} || [];
+    
+    new Chart("chart_CA", {
+      type: "bar",
+      data: {
+        labels: date,
+        datasets: [{
+          label: "CA",
+          data: montant,
+          borderWidth: 1
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        responsive: true
+      }
+    });
+  </script>
+</div>
+{% endblock %}

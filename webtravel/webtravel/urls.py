@@ -22,6 +22,7 @@ urlpatterns = [
     path('', include('applitravel.urls')),
     path('', include('applicompte.urls')),
     path('', include('applipanier.urls')),
+    path('', include('applistats.urls')),
 ]
 
 
