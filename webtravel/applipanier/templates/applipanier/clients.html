@@ -1,0 +1,52 @@
+{% extends 'applitravel/base.html' %}
+{% block title %}Clients{% endblock %}
+
+{% block main %}
+<div class="container my-5">
+    <h2 class="p-5 text-center bg-body-tertiary">Liste des clients</h2>
+    
+    {% if lesClients %}
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="border rounded p-4 bg-white shadow-sm">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-center">Photo</th>
+                            <th class="text-center">Identifiant</th>
+                            <th class="text-center">Nom</th>
+                            <th class="text-center">Prenom</th>
+                            <th class="text-center">Date d'inscription</th>
+                            <th class="text-center">Date de dernière connexion</th>
+                            <th class="text-center"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for client in lesClients %}
+                        <tr>
+                            <td class="text-center"><img src="{{MEDIA_URL}}{{client.image}}" class="rounded-circle" width="40" height="40" alt="Avatar"></td>
+                            <td class="text-center">{{ client.username }}</td>
+                            <td class="text-center">{{ client.last_name }}</td>
+                            <td class="text-center">{{ client.first_name }}</td>
+                            <td class="text-center">{{ client.date_joined }}</td>
+                            <td class="text-center">{{ client.last_login }} €</td>
+                            <td class="text-center">
+                                <a href="/orders/{{client.id}}">
+                                    <i class="bi bi-bag"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center" role="alert">
+        Il n'y a pas de clients
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

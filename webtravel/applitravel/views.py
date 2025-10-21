@@ -25,7 +25,7 @@ def voyages(request):
         {
             'voyages': lesVoyages,
             'current_page':'voyages',
-            'user' : user
+            'user': user
         }
     )
 
@@ -80,7 +80,7 @@ def voyage(request, voyage_id):
             'voyage': leVoyage, 
             'etapes': lesEtapes,
             'villes' : lesVilles,
-            'user' : user
+            'user': user
         },
     )
 
@@ -96,7 +96,8 @@ def formulaireCreationVille(request):
             'applitravel/formulaireCreationVille.html', 
             {
                 'form' : form,
-                'current_page' : 'creer_ville'
+                'current_page' : 'creer_ville',
+                'user': user
             }
         )
     
@@ -127,6 +128,7 @@ def CreerVille(request):
 
     if request.user.is_staff:
         form = VilleForm(request.POST)
+        user = TravelUser.objects.get(id = request.user.id)
 
         if form.is_valid():
             nomV = form.cleaned_data['NomVille']
@@ -135,6 +137,9 @@ def CreerVille(request):
         return render(
             request,
             'applitravel/traitementFormulaireCreationVille.html', 
+            {
+                'user': user
+            }
         )
     
     elif request.user.is_authenticated:
@@ -165,13 +170,15 @@ def formulaireCreationVoyage(request):
 
     if request.user.is_staff:
         form = VoyageForm()
+        user = TravelUser.objects.get(id = request.user.id)
 
         return render(
             request,
             'applitravel/formulaireCreationVoyage.html', 
             {
                 'form' : form,
-                'current_page' : 'creer_voyage'
+                'current_page' : 'creer_voyage',
+                'user': user
             }
         )
     
@@ -202,6 +209,7 @@ def CreerVoyage(request):
     user = None
 
     if request.user.is_staff:
+        user = TravelUser.objects.get(id = request.user.id)
         form = VoyageForm(request.POST, request.FILES)
 
         if form.is_valid():
@@ -212,6 +220,9 @@ def CreerVoyage(request):
         return render(
             request,
             'applitravel/traitementFormulaireCreationVoyage.html',
+            {
+                'user': user
+            }
         )
     
     elif request.user.is_authenticated:
@@ -240,6 +251,7 @@ def ajouterEtape(request, voyage_id):
     user = None
 
     if request.user.is_staff:
+        user = TravelUser.objects.get(id = request.user.id)
         form = EtapeForm(request.POST)
     
         if form.is_valid():
@@ -269,7 +281,8 @@ def ajouterEtape(request, voyage_id):
             {
                 'voyage': leVoyage, 
                 'etapes': lesEtapes,
-                'villes' : lesVilles
+                'villes' : lesVilles,
+                'user': user
             }
         )
     
@@ -299,6 +312,7 @@ def supprimerVoyage(request, voyage_id):
     user = None
 
     if request.user.is_staff:
+        user = TravelUser.objects.get(id = request.user.id)
         leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
         leVoyage.delete()
 
@@ -309,7 +323,8 @@ def supprimerVoyage(request, voyage_id):
             'applitravel/voyages.html',
             {
                 'voyages': lesVoyages,
-                'current_page':'voyages'
+                'current_page':'voyages',
+                'user': user
             }
         )
     
@@ -340,6 +355,7 @@ def afficherFormulaireModificationVoyage(request, voyage_id):
     user = None
 
     if request.user.is_staff:
+        user = TravelUser.objects.get(id = request.user.id)
         leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
 
         return render(
@@ -347,6 +363,7 @@ def afficherFormulaireModificationVoyage(request, voyage_id):
             'applitravel/formulaireModificationVoyage.html',
             {
                 'voyage': leVoyage,
+                'user': user,
             }
         )
     
@@ -378,7 +395,7 @@ def modifierVoyage(request, voyage_id):
 
     if request.user.is_staff:
         leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
-
+        user = TravelUser.objects.get(id = request.user.id)
         form = VoyageForm(request.POST, request.FILES, instance = leVoyage)
 
         if form.is_valid():
@@ -391,7 +408,8 @@ def modifierVoyage(request, voyage_id):
             'applitravel/traitementFormulaireModificationVoyage.html',
             {
                 'titre' : titre,
-                'prix' : prix
+                'prix' : prix,
+                'user': user
             }
         )
     
@@ -423,6 +441,7 @@ def supprimerVille(request, ville_id):
     user = None
 
     if request.user.is_staff:
+        user = TravelUser.objects.get(id = request.user.id)
         laVille = Ville.objects.get(IDVille = ville_id)
         laVille.delete()
 
@@ -433,7 +452,8 @@ def supprimerVille(request, ville_id):
             'applitravel/villes.html',
             {
                 'villes': lesVilles,
-                'current_page':'villes'
+                'current_page':'villes',
+                'user': user
             }
         )
     
@@ -464,6 +484,7 @@ def afficherFormulaireModificationVille(request, ville_id):
     user = None
 
     if request.user.is_staff:
+        user = TravelUser.objects.get(id = request.user.id)
         laVille = Ville.objects.get(IDVille = ville_id)
 
         return render(
@@ -471,6 +492,7 @@ def afficherFormulaireModificationVille(request, ville_id):
             'applitravel/formulaireModificationVille.html',
             {
                 'ville': laVille,
+                'user': user
             }
         )
     
@@ -501,7 +523,7 @@ def modifierVille(request, ville_id):
 
     if request.user.is_staff:
         laVille = Ville.objects.get(IDVille = ville_id)
-
+        user = TravelUser.objects.get(id = request.user.id)
         form = VilleForm(request.POST, instance = laVille)
 
         
@@ -513,7 +535,8 @@ def modifierVille(request, ville_id):
             request,
             'applitravel/traitementFormulaireModificationVille.html',
             {
-                'nom' : nomV
+                'nom' : nomV,
+                'user': user
             }
         )
     
@@ -549,6 +572,7 @@ def supprimerEtapeDansVoyage (request, voyage_id, etape_id):
         leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
         lesEtapes = Etape.objects.filter(voyage = voyage_id) 
         lesVilles = Ville.objects.all()
+        user = TravelUser.objects.get(id = request.user.id)
 
         return render(
             request,
@@ -556,7 +580,8 @@ def supprimerEtapeDansVoyage (request, voyage_id, etape_id):
             {
                 'voyage': leVoyage, 
                 'etapes': lesEtapes,
-                'villes' : lesVilles
+                'villes' : lesVilles,
+                'user': user
             }
         )
     
@@ -590,13 +615,15 @@ def afficherFormulaireModificationEtape(request, etape_id, voyage_id):
     if request.user.is_staff:
         etape = Etape.objects.get(IDEtape = etape_id)
         leVoyage = Voyage.objects.get(IDVoyage = voyage_id)
+        user = TravelUser.objects.get(id = request.user.id)
 
         return render(
             request,
             'applitravel/formulaireModificationEtape.html',
             {
                 'etape': etape,
-                'voyage': leVoyage
+                'voyage': leVoyage,
+                'user': user
             }
         )
     
@@ -628,7 +655,7 @@ def modifierEtape(request, etape_id, voyage_id):
 
     if request.user.is_staff:
         etape = Etape.objects.get(IDEtape = etape_id)
-
+        user = TravelUser.objects.get(id = request.user.id)
         form = EtapeForm(request.POST, instance = etape)
 
         if form.is_valid():
@@ -640,7 +667,8 @@ def modifierEtape(request, etape_id, voyage_id):
             request,
             'applitravel/traitementFormulaireModificationEtape.html',
             {
-                'nb_jours': nbjours
+                'nb_jours': nbjours,
+                'user': user
             }
         )
     

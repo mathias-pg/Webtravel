@@ -1,0 +1,42 @@
+{% extends 'applitravel/base.html' %}
+{% block title %}Clients{% endblock %}
+
+{% block main %}
+<div class="container my-5">
+    <h2 class="p-5 text-center bg-body-tertiary">Liste des commandes</h2>
+    
+    {% if lesCommandes %}
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="border rounded p-4 bg-white shadow-sm">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-center">Identifiant</th>
+                            <th class="text-center">Date</th>
+                            <th class="text-center">Prix</th>
+                            <th class="text-center">Identifiant du client</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for commande in lesCommandes %}
+                        <tr>
+                            <td class="text-center">{{ commande.IDCommande }}</td>
+                            <td class="text-center">{{ commande.DateCommande }}</td>
+                            <td class="text-center">{{ commande.Prix }}</td>
+                            <td class="text-center">{{ commande.User_ID }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center" role="alert">
+        Aucune commande
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

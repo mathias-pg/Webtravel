@@ -22,7 +22,20 @@
             {% endif %}
         </header>
         <main>
+            {% if user.is_staff %}
+            <div class="container-fluid p-0">
+                <div class="row g-0">
+                    <div class="col-md-2 bg-info text-white text-center" style="min-height: calc(100vh - 56px);">
+                        {% include 'applicompte/dashboard.html' %}
+                    </div>
+                    <div class="col-md-10 p-4">
+            {% endif %}
             {% block main %}{% endblock %}
+            {% if user.is_staff %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
         </main>
         <footer class="bg-body-tertiary text-center">
             <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">

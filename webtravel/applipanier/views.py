@@ -272,3 +272,113 @@ def payerPanier(request):
             'panier': panier
         }
     )
+
+
+
+
+def clients(request):
+    user = None
+
+    if request.user.is_staff:
+        lesClients = TravelUser.objects.filter(is_staff = False).order_by('date_joined')
+        user = TravelUser.objects.get(id = request.user.id)
+    
+        return render(
+            request,
+            'applipanier/clients.html',
+            {
+                'lesClients' : lesClients,
+                'user': user
+            }
+        )
+    
+    elif request.user.is_authenticated:
+        lesVoyages = Voyage.objects.all()
+        user = TravelUser.objects.get(id = request.user.id)
+        return render(
+            request,
+            'applitravel/voyages.html',
+            {
+                'voyages': lesVoyages, 
+                'user': user,
+                'current_page':'voyages'
+            },
+        )
+    
+    else:
+        return render(
+            request,
+            'applicompte/login.html',
+        )
+
+
+def historiqueToutesCommandes(request):
+    user = None
+
+    if request.user.is_staff:
+        lesCommandePayees = Commande.objects.all().filter(Payee = True).order_by('DateCommande')
+        user = TravelUser.objects.get(id = request.user.id)
+    
+        return render(
+            request,
+            'applipanier/historiqueToutesCommandes.html',
+            {
+                'lesCommandes' : lesCommandePayees,
+                'user': user
+            }
+        )
+    
+    elif request.user.is_authenticated:
+        lesVoyages = Voyage.objects.all()
+        user = TravelUser.objects.get(id = request.user.id)
+        return render(
+            request,
+            'applitravel/voyages.html',
+            {
+                'voyages': lesVoyages, 
+                'user': user,
+                'current_page':'voyages'
+            },
+        )
+    
+    else:
+        return render(
+            request,
+            'applicompte/login.html',
+        )
+
+
+def historiqueCommandesClient(request, User_ID):
+    user = None
+
+    if request.user.is_staff:
+        lesCommandes = Commande.objects.all().filter(Payee = True, User_ID =  User_ID).order_by('DateCommande')
+        user = TravelUser.objects.get(id = request.user.id)
+    
+        return render(
+            request,
+            'applipanier/historiqueToutesCommandes.html',
+            {
+                'lesCommandes' : lesCommandes,
+                'user': user
+            }
+        )
+    
+    elif request.user.is_authenticated:
+        lesVoyages = Voyage.objects.all()
+        user = TravelUser.objects.get(id = request.user.id)
+        return render(
+            request,
+            'applitravel/voyages.html',
+            {
+                'voyages': lesVoyages, 
+                'user': user,
+                'current_page':'voyages'
+            },
+        )
+    
+    else:
+        return render(
+            request,
+            'applicompte/login.html',
+        )

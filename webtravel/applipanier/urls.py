@@ -12,6 +12,9 @@ urlpatterns = [
     path('panier/<int:IDVoyage>/decrease/', views.retirerUnVoyageDuPanier),
     path('panier/delete/', views.viderPanier),
     path('panier/pay/', views.payerPanier),
+    path('customers/', views.clients),
+    path('allorders/', views.historiqueToutesCommandes),
+    path('orders/<int:User_ID>', views.historiqueCommandesClient),
 ]
 
 

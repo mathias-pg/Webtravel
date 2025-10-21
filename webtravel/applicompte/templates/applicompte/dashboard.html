@@ -1,0 +1,90 @@
+{% block main %}
+<div class="d-flex flex-column align-items-center w-100 h-100 p-3">
+                <h5 class="mb-4" style="color: black !important;">Administration</h5>
+                
+                <div class="mb-3 w-100">
+                    <a class="text-white text-decoration-none d-flex align-items-center justify-content-center" data-bs-toggle="collapse" href="#voyagesMenu" role="button">
+                        <i class="bi bi-airplane me-2"></i>
+                        <span>Voyages</span>
+                        <i class="bi bi-chevron-down ms-2"></i>
+                    </a>
+                    <div class="collapse show" id="voyagesMenu">
+                        <ul class="list-unstyled mt-2 text-center">
+                            <li class="mb-2">
+                                <a href="/voyages/add" class="text-white text-decoration-none">Ajouter un voyage</a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="/voyages" class="text-white text-decoration-none">Liste des voyages</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mb-3 w-100">
+                    <a class="text-white text-decoration-none d-flex align-items-center justify-content-center" data-bs-toggle="collapse" href="#villesMenu" role="button">
+                        <i class="bi bi-building me-2"></i>
+                        <span>Villes</span>
+                        <i class="bi bi-chevron-down ms-2"></i>
+                    </a>
+                    <div class="collapse show" id="villesMenu">
+                        <ul class="list-unstyled mt-2 text-center">
+                            <li class="mb-2">
+                                <a href="/villes/add" class="text-white text-decoration-none">Ajouter une ville</a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="/villes" class="text-white text-decoration-none">Liste des villes</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mb-3 w-100">
+                    <a href="/customers" class="text-white text-decoration-none d-flex align-items-center justify-content-center">
+                        <i class="bi bi-people me-2"></i>
+                        <span>Clients</span>
+                    </a>
+                </div>
+                
+                <div class="mb-3 w-100">
+                    <a href="/allorders" class="text-white text-decoration-none d-flex align-items-center justify-content-center">
+                        <i class="bi bi-receipt me-2"></i>
+                        <span>Commandes</span>
+                    </a>
+                </div>
+
+                <h5 class="mb-4 mt-4" style="color: black !important;">Statistiques</h5>
+                
+                <div class="mb-3 w-100">
+                    <a href="/stats/revenus" class="text-white text-decoration-none d-flex align-items-center justify-content-center">
+                        <i class="bi bi-currency-euro me-2"></i>
+                        <span>Revenus</span>
+                    </a>
+                </div>
+                
+                <div class="mb-3 w-100">
+                    <a href="/stats/ventes" class="text-white text-decoration-none d-flex align-items-center justify-content-center">
+                        <i class="bi bi-graph-up me-2"></i>
+                        <span>Ventes</span>
+                    </a>
+                </div>
+                
+                <div class="mb-3 w-100">
+                    <a href="/stats/activites" class="text-white text-decoration-none d-flex align-items-center justify-content-center">
+                        <i class="bi bi-clock-history me-2"></i>
+                        <span>Activités récentes</span>
+                    </a>
+                </div>
+            </div>
+
+<style>
+    .bg-info a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        padding: 5px;
+    }
+    
+    .collapse {
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}
